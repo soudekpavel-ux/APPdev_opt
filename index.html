@@ -116,12 +116,9 @@
     border-radius: 3px; font-family: monospace; font-size: 11px;
   }
 
-  /* Accordion */
-  .tl-card, .rec-card { cursor: pointer; user-select: none; }
-  .tl-body, .tl-fix, .rec-body, .card-detail { display: none; }
-  .tl-card.open .tl-body,
-  .tl-card.open .tl-fix,
-  .rec-card.open .rec-body,
+  /* Accordion — pouze card-detail v záložce 2 */
+  .rec-card { cursor: pointer; user-select: none; }
+  .card-detail { display: none; }
   .rec-card.open .card-detail { display: block; }
 
   .toggle-icon {
@@ -375,12 +372,13 @@ function show(id, btn) {
   btn.classList.add('active');
 }
 
-document.querySelectorAll('.tl-card, .rec-card').forEach(card => {
+document.querySelectorAll('.rec-card').forEach(card => {
+  if (!card.querySelector('.card-detail')) return;
   const icon = document.createElement('span');
   icon.className = 'toggle-icon';
   icon.textContent = '▾';
-  const header = card.querySelector('.tl-head') || card.querySelector('.rec-title');
-  if (header) header.appendChild(icon);
+  const title = card.querySelector('.rec-title');
+  if (title) title.appendChild(icon);
   card.addEventListener('click', () => card.classList.toggle('open'));
 });
 </script>
