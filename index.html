@@ -107,14 +107,14 @@
   .rec-body  { font-size: 12px; color: var(--gray); line-height: 1.55; }
   .tag-row   { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 4px; }
 
-  .send-btn {
-    display: inline-flex; align-items: center; gap: 5px;
-    margin-top: 10px; padding: 5px 12px; font-size: 12px;
-    border: 1px solid var(--gray-l); border-radius: 6px;
-    background: transparent; color: var(--gray); cursor: pointer;
-    font-family: var(--font); transition: background .15s;
+  .card-detail {
+    font-size: 11px; color: var(--gray); margin-top: 8px;
+    padding-top: 8px; border-top: 1px solid var(--gray-l); line-height: 1.6;
   }
-  .send-btn:hover { background: var(--off-white); }
+  .card-detail code {
+    background: var(--gray-xl); padding: 1px 5px;
+    border-radius: 3px; font-family: monospace; font-size: 11px;
+  }
 
   /* ── Vibe ── */
   .vibe-section {
@@ -254,13 +254,13 @@
         <div class="tag-row"><span class="badge b-info">Sloučit 2+4</span></div>
         <div class="rec-title">Strukturované zadání jako živý dokument</div>
         <div class="rec-body">Jeden dokument (Markdown / Notion) nahradí tři oddělené výstupy. Claude z krátkého briefu generuje popis funkce, API kontrakt draft, diagram flow a checklist pro UX. Figma designér pracuje s tímto podkladem.</div>
-        <button class="send-btn">Vytvořit šablonu ↗</button>
+        <div class="card-detail"><strong>Šablona sekce:</strong> Název · Proč to děláme · Kdo to potřebuje · User story · Akceptační kritéria · Edge cases · API draft (endpoint, metoda, payload, response)</div>
       </div>
       <div class="rec-card">
         <div class="tag-row"><span class="badge b-info">Krok 4</span></div>
         <div class="rec-title">Klikatelný prototyp z Figmy</div>
         <div class="rec-body">Claude Code nebo Cursor přečte Figma URL a vygeneruje funkční HTML/React prototyp s mock daty z API dokumentace. Stakeholdeři testují reálnou interakci před tím, než se cokoliv pošle Agendě.</div>
-        <button class="send-btn">Jak na to ↗</button>
+        <div class="card-detail"><strong>Postup:</strong> (1) Otevřít Claude Code, vložit Figma URL. (2) Přiložit PDF popis rozhraní. (3) Prompt: <code>"Vygeneruj funkční HTML prototyp s mock daty dle přiloženého API popisu."</code></div>
       </div>
     </div>
 
@@ -270,13 +270,13 @@
         <div class="tag-row"><span class="badge b-red">Klíčové</span></div>
         <div class="rec-title">OpenAPI spec jako kontrakt před vývojem</div>
         <div class="rec-body">Místo Word dokumentu "Popis rozhraní" generovat OpenAPI/Swagger spec — strojově čitelný, verzovaný v Gitu. Agenda i externa z něho generují kód automaticky. Změna v kontraktu = PR, ne e-mail.</div>
-        <button class="send-btn">Vygenerovat spec ↗</button>
+        <div class="card-detail"><strong>Postup:</strong> PDF "Popis rozhraní" → vložit do Claude → prompt: <code>"Vygeneruj OpenAPI 3.0 YAML spec dle přiložené dokumentace."</code> → uložit jako <code>openapi.yaml</code> do Gitu.</div>
       </div>
       <div class="rec-card">
         <div class="tag-row"><span class="badge b-red">Paralelizace</span></div>
         <div class="rec-title">Mock server z OpenAPI spec — externa nečeká</div>
         <div class="rec-body">Z OpenAPI spec se během minut vygeneruje mock server (Prism, WireMock, MSW). Externa vyvíjí mobilní aplikaci paralelně s tím, jak Agenda implementuje reálné endpointy.<br><br><strong>Pozor:</strong> Mock server bez popisu API Agendy vzniknout nemůže — potřebuje OpenAPI spec. Ten lze ale vygenerovat z dostupné dokumentace rozhraní (PDF "Popis rozhraní"). Proto je vytvoření OpenAPI spec nutný první krok — vše ostatní z něho vychází.</div>
-        <button class="send-btn">Ukázat setup ↗</button>
+        <div class="card-detail"><strong>Spuštění:</strong> <code>npx @stoplight/prism-cli mock openapi.yaml</code> — mock server běží na <code>localhost:4010</code>, externa volá endpointy okamžitě.</div>
       </div>
     </div>
 
@@ -286,13 +286,13 @@
         <div class="tag-row"><span class="badge b-red">Nové</span></div>
         <div class="rec-title">Živá dokumentace Agendy s pomocí AI</div>
         <div class="rec-body">20 let vývoje bez dokumentace = skryté náklady při každém novém úkolu. Claude může číst zdrojový kód, databázové schéma a historii commitů a vygenerovat strukturovaný popis systému. Výsledek se udržuje v Gitu a postupně doplňuje.</div>
-        <button class="send-btn">Jak začít ↗</button>
+        <div class="card-detail"><strong>Postup:</strong> (1) Vložit do Claude části zdrojového kódu + DB schéma. (2) Prompt: <code>"Popiš moduly, jejich odpovědnosti a závislosti."</code> (3) Výstup uložit jako <code>docs/agenda-architektura.md</code> do Gitu — živý dokument, který tým průběžně doplňuje.</div>
       </div>
       <div class="rec-card">
         <div class="tag-row"><span class="badge b-info">Přístup</span></div>
         <div class="rec-title">Architecture Decision Records (ADR)</div>
         <div class="rec-body">Lehký formát pro zachycení klíčových rozhodnutí: proč je to takto uděláno, jaké byly alternativy. Nový vývojář i analytik se zorientuje bez nutnosti ptát se kolegů nebo zkoumat kód od začátku.</div>
-        <button class="send-btn">Šablona ADR ↗</button>
+        <div class="card-detail"><strong>Formát ADR:</strong> Název rozhodnutí · Stav (přijato / zamítnuto) · Kontext: proč jsme to řešili · Rozhodnutí: co jsme zvolili · Důsledky: co to přináší a co komplikuje</div>
       </div>
     </div>
 
@@ -302,13 +302,13 @@
         <div class="tag-row"><span class="badge b-green">Stávající základ</span><span class="badge b-info">Rozšířit</span></div>
         <div class="rec-title">Navázat na existující automatizaci — přidat testy</div>
         <div class="rec-body">Nasazení je již automatizované — to je silný základ. Chybějící článek jsou automatizované testy: smoke testy a kontrakt testy integrovat přímo do stávající pipeline bez nutnosti stavět CI od nuly.</div>
-        <button class="send-btn">Rozšířit pipeline ↗</button>
+        <div class="card-detail"><strong>Co přidat:</strong> smoke testy klíčových obrazovek (Playwright / Detox) + validace odpovědí Agendy proti <code>openapi.yaml</code> (nástroj Schemathesis nebo Dredd) — selže okamžitě při odchylce od kontraktu.</div>
       </div>
       <div class="rec-card">
         <div class="tag-row"><span class="badge b-info">Kvalita</span></div>
         <div class="rec-title">Contract testing — Pact.io</div>
         <div class="rec-body">Mobilní aplikace "vlastní" očekávané chování Agenda API. Pokud Agenda změní endpoint bez konzultace, test selže v CI okamžitě — ne při manuálním testování za 2 týdny.</div>
-        <button class="send-btn">Zjistit více ↗</button>
+        <div class="card-detail"><strong>Princip:</strong> Mobilní app zapíše "kontrakt" (očekávaný tvar odpovědí). Pact ověří, zda Agenda API kontrakt splňuje při každém buildu — chyba se zachytí okamžitě, ne až při integraci.</div>
       </div>
     </div>
   </div>
@@ -334,13 +334,13 @@
         <div class="tag-row"><span class="badge b-info">Doporučený nástroj</span></div>
         <div class="rec-title">Claude Code (terminál)</div>
         <div class="rec-body">Přímo pro váš workflow: čte Figma URL, pracuje s PDF dokumentací, generuje kód, OpenAPI spec i testy. Ideální pro vývojáře v týmu jako copilot na celý den.</div>
-        <button class="send-btn">Začít s Claude Code ↗</button>
+        <div class="card-detail"><strong>Spuštění:</strong> <code>npm install -g @anthropic-ai/claude-code</code> → <code>claude</code>. Nebo bez instalace: <code>claude.ai/code</code> — webová verze přímo v prohlížeči.</div>
       </div>
       <div class="rec-card">
         <div class="tag-row"><span class="badge b-info">Doporučený nástroj</span></div>
         <div class="rec-title">Cursor IDE</div>
         <div class="rec-body">Pro externího vývojáře: AI-first editor který chápe celý kontext projektu. Zrychlí implementaci podle OpenAPI spec, generuje boilerplate, navrhuje opravy.</div>
-        <button class="send-btn">Zjistit více ↗</button>
+        <div class="card-detail"><strong>Použití:</strong> Externa otevře repozitář v Cursoru, přiloží <code>openapi.yaml</code> jako kontext — AI navrhuje implementaci endpointů, generuje modely a hlídá konzistenci s kontraktem.</div>
       </div>
     </div>
 
