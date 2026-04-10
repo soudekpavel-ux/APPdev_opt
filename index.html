@@ -171,9 +171,9 @@
     <div class="section">
       <p class="section-title">Identifikované problémy a jejich dopad</p>
       <div class="impact-row"><span class="impact-label">Závislost na systému Agenda (blokující)</span><div class="impact-bar-bg"><div class="impact-bar bar-high"></div></div><span class="tag">Vysoký</span></div>
-      <div class="impact-row"><span class="impact-label">Chybějící CI/CD pipeline</span><div class="impact-bar-bg"><div class="impact-bar bar-high"></div></div><span class="tag">Vysoký</span></div>
+      <div class="impact-row"><span class="impact-label">Nedokumentovaný ERP systém Agenda — 20 let vývoje bez popisu</span><div class="impact-bar-bg"><div class="impact-bar bar-high"></div></div><span class="tag">Vysoký</span></div>
       <div class="impact-row"><span class="impact-label">Technický dluh / pomalý build</span><div class="impact-bar-bg"><div class="impact-bar bar-med"></div></div><span class="tag">Střední</span></div>
-      <div class="impact-row"><span class="impact-label">Dlouhé release cykly</span><div class="impact-bar-bg"><div class="impact-bar bar-med"></div></div><span class="tag">Střední</span></div>
+      <div class="impact-row"><span class="impact-label">Nasazení částečně automatizované — rezervy v pokrytí testy</span><div class="impact-bar-bg"><div class="impact-bar bar-med"></div></div><span class="tag">Střední</span></div>
     </div>
 
     <div class="section">
@@ -184,16 +184,16 @@
           <div class="tl-dot dot-ok"></div>
           <div class="tl-card ok">
             <div class="tl-head"><span class="tl-num">1</span><span class="tl-title">Stanovení priorit</span><span class="badge b-green">OK</span></div>
-            <div class="tl-body">Rozhodovací proces funguje.</div>
+            <div class="tl-body">Rozhodovací proces funguje. Sebrané náměty se verifikují interně z pohledu vnitřního přínosu pro firmu i externě přímo mezi uživateli — dobrý základ pro prioritizaci.</div>
           </div>
         </div>
 
         <div class="tl-item">
           <div class="tl-dot dot-slow"></div>
           <div class="tl-card slow">
-            <div class="tl-head"><span class="tl-num">2</span><span class="tl-title">Návrh funkcionality — textový popis + diagramy</span><span class="badge b-amber">Pomalé</span></div>
-            <div class="tl-body">Popis se píše ručně, diagramy v separátním nástroji. Vznikají duplicity — totéž se pak přepisuje do analýzy pro Agendu i zadání pro externího vývojáře.</div>
-            <div class="tl-fix">Vibecoding: Claude generuje popis, diagramy i draft API kontrakt najednou z jednoho briefu.</div>
+            <div class="tl-head"><span class="tl-num">2</span><span class="tl-title">Návrh funkcionality — textový popis + diagramy</span><span class="badge b-amber">Částečně AI</span></div>
+            <div class="tl-body">AI se již využívá při psaní textového zadání — dobrý start. Diagramy ale vznikají stále v separátním nástroji a výstupy se přepisují do více dokumentů (analýza pro Agendu, zadání pro externu). Potenciál AI je zde využit jen z části.</div>
+            <div class="tl-fix">Rozšíření: Claude generuje z jednoho briefu popis, diagramy i draft API kontrakt najednou — odpadá ruční přepis do dalších dokumentů.</div>
           </div>
         </div>
 
@@ -218,8 +218,8 @@
           <div class="tl-dot dot-block"></div>
           <div class="tl-card blocker">
             <div class="tl-head"><span class="tl-num">5</span><span class="tl-title">Analýza na straně Agendy</span><span class="badge b-red">Blokátor</span></div>
-            <div class="tl-body">Čekání na interní tým Agenda je největší bottleneck. Analýza probíhá sekvenčně — vy čekáte, oni analyzují.</div>
-            <div class="tl-fix">Předpřipravit strukturovaný API kontrakt (OpenAPI spec) ještě před předáním — zkrátí čas analýzy.</div>
+            <div class="tl-body">Čekání na interní tým Agenda je největší bottleneck. Analýza probíhá sekvenčně — vy čekáte, oni analyzují. Situaci navíc zhoršuje absence dokumentace systému Agenda: každý analytik i programátor musí vždy znovu zkoumat, jak systém funguje — žádný popis 20 let vývoje neexistuje.</div>
+            <div class="tl-fix">Dvojí opatření: (1) Předpřipravit OpenAPI spec před předáním — zkrátí čas analýzy. (2) Jednorázově vytvořit živou dokumentaci Agendy s pomocí AI — investice, která se vrátí při každé další funkci.</div>
           </div>
         </div>
 
@@ -227,17 +227,17 @@
           <div class="tl-dot dot-block"></div>
           <div class="tl-card blocker">
             <div class="tl-head"><span class="tl-num">6–8</span><span class="tl-title">Vývoj Agenda + vývoj externí firma — sekvenčně</span><span class="badge b-red">Kritické</span></div>
-            <div class="tl-body">Největší ztráta času: externa čeká, až Agenda nasedne na vývoj. Dva týmy v sérii místo paralelně. PDF dokument je jediný zdroj pravdy, ale aktualizuje se ručně.</div>
-            <div class="tl-fix">Paralelizace: externa vyvíjí proti mock API (generovanému z OpenAPI spec) souběžně s vývojem Agendy.</div>
+            <div class="tl-body">Největší ztráta času: externa čeká, až Agenda nasedne na vývoj. Dva týmy v sérii místo paralelně. PDF dokument je jediný zdroj pravdy, ale aktualizuje se ručně. Chybějící dokumentace Agendy způsobuje, že i zkušení vývojáři ztrácejí čas orientací v systému před každým novým úkolem.</div>
+            <div class="tl-fix">Paralelizace: externa vyvíjí proti mock API souběžně s vývojem Agendy. Dokumentace Agendy jako sdílená znalostní báze sníží čas orientace při každém dalším vývoji.</div>
           </div>
         </div>
 
         <div class="tl-item">
           <div class="tl-dot dot-slow"></div>
           <div class="tl-card slow">
-            <div class="tl-head"><span class="tl-num">9–10</span><span class="tl-title">Testování + release</span><span class="badge b-amber">Pomalé</span></div>
-            <div class="tl-body">Manuální testování bez CI/CD — každý release je koordinovaná akce. Regrese se nachází pozdě.</div>
-            <div class="tl-fix">Základní CI pipeline + automatické smoke testy při každém mergi.</div>
+            <div class="tl-head"><span class="tl-num">9–10</span><span class="tl-title">Testování + release</span><span class="badge b-green">Nasazení OK</span></div>
+            <div class="tl-body">Nasazení je již poměrně zautomatizované — to je silná stránka. Rezerva zůstává v oblasti automatizovaného testování: regrese se stále nachází pozdě, pokrytí testy je nedostatečné.</div>
+            <div class="tl-fix">Navázat na existující automatizaci nasazení: přidat smoke testy a kontrakt testy do pipeline — bez nutnosti budovat CI od nuly.</div>
           </div>
         </div>
 
@@ -280,13 +280,29 @@
       </div>
     </div>
 
-    <div class="divider-label">Fáze 3 — Release (kroky 9–10)</div>
+    <div class="divider-label">Fáze 2b — Dokumentace Agendy (jednorázová investice)</div>
+    <div class="rec-grid">
+      <div class="rec-card highlight">
+        <div class="tag-row"><span class="badge b-red">Nové</span></div>
+        <div class="rec-title">Živá dokumentace Agendy s pomocí AI</div>
+        <div class="rec-body">20 let vývoje bez dokumentace = skryté náklady při každém novém úkolu. Claude může číst zdrojový kód, databázové schéma a historii commitů a vygenerovat strukturovaný popis systému. Výsledek se udržuje v Gitu a postupně doplňuje.</div>
+        <button class="send-btn">Jak začít ↗</button>
+      </div>
+      <div class="rec-card">
+        <div class="tag-row"><span class="badge b-info">Přístup</span></div>
+        <div class="rec-title">Architecture Decision Records (ADR)</div>
+        <div class="rec-body">Lehký formát pro zachycení klíčových rozhodnutí: proč je to takto uděláno, jaké byly alternativy. Nový vývojář i analytik se zorientuje bez nutnosti ptát se kolegů nebo zkoumat kód od začátku.</div>
+        <button class="send-btn">Šablona ADR ↗</button>
+      </div>
+    </div>
+
+    <div class="divider-label">Fáze 3 — Release (kroky 9–10) — nasazení již automatizované</div>
     <div class="rec-grid">
       <div class="rec-card">
-        <div class="tag-row"><span class="badge b-info">CI/CD</span></div>
-        <div class="rec-title">GitHub Actions — build + smoke testy</div>
-        <div class="rec-body">Při každém PR automaticky: build, lint, unit testy, kontrakt testy (validace proti OpenAPI spec). Release do testovacího prostředí automaticky, produkce one-click.</div>
-        <button class="send-btn">Vytvořit workflow ↗</button>
+        <div class="tag-row"><span class="badge b-green">Stávající základ</span><span class="badge b-info">Rozšířit</span></div>
+        <div class="rec-title">Navázat na existující automatizaci — přidat testy</div>
+        <div class="rec-body">Nasazení je již automatizované — to je silný základ. Chybějící článek jsou automatizované testy: smoke testy a kontrakt testy integrovat přímo do stávající pipeline bez nutnosti stavět CI od nuly.</div>
+        <button class="send-btn">Rozšířit pipeline ↗</button>
       </div>
       <div class="rec-card">
         <div class="tag-row"><span class="badge b-info">Kvalita</span></div>
@@ -303,12 +319,13 @@
     <div class="vibe-section">
       <div class="vibe-title">Kde vibecoding nejvíce ušetří čas ve vašem workflow</div>
       <ul class="vibe-steps">
-        <li><span class="vi">1</span><span><strong>Krok 2 → generování zadání:</strong> Z bullet-point briefu Claude vygeneruje strukturovaný popis funkce, user stories, edge cases a draft API kontraktu. Místo 1–2 dní analytické práce: 30–60 minut.</span></li>
+        <li><span class="vi">1</span><span><strong>Krok 2 → rozšíření stávajícího využití AI:</strong> AI již pomáhá s textovým zadáním — dobrý start. Dalším krokem je rozšíření na generování diagramů, user stories, edge cases a draft API kontraktu z jednoho briefu. Místo 1–2 dní analytické práce: 30–60 minut.</span></li>
         <li><span class="vi">2</span><span><strong>Krok 4 → prototyp z Figmy:</strong> Claude Code nebo Cursor přečte Figma link, vygeneruje funkční React/HTML prototyp s mock daty z PDF popisu rozhraní. Stakeholdeři testují do druhého dne.</span></li>
-        <li><span class="vi">3</span><span><strong>Krok 5 → OpenAPI spec z dokumentace:</strong> Existující "Popis rozhraní v1.27" je perfektní vstup — Claude z něho vygeneruje celý OpenAPI spec. Jednorázová práce, pak se udržuje v Gitu.</span></li>
-        <li><span class="vi">4</span><span><strong>Krok 6 → mock server:</strong> Z OpenAPI spec se příkazem vygeneruje Prism mock — externa dostane prostředí pro vývoj bez závislosti na Agendě.</span></li>
-        <li><span class="vi">5</span><span><strong>Krok 7 → analýza připomínek:</strong> Připomínky od externí firmy nebo Agendy vložit do Claude — navrhne řešení, identifikuje konflikty s existujícím kontraktem.</span></li>
-        <li><span class="vi">6</span><span><strong>Krok 9 → generování testů:</strong> Z OpenAPI spec nebo z Figma flow Claude vygeneruje smoke testy a základní UI testy automaticky.</span></li>
+        <li><span class="vi">3</span><span><strong>Dokumentace Agendy → jednorázová investice:</strong> Claude přečte zdrojový kód, databázové schéma a historii commitů Agendy a vygeneruje strukturovaný popis systému. Každý vývojář i analytik ušetří hodiny orientace při každém dalším úkolu.</span></li>
+        <li><span class="vi">4</span><span><strong>Krok 5 → OpenAPI spec z dokumentace:</strong> Existující "Popis rozhraní v1.27" je perfektní vstup — Claude z něho vygeneruje celý OpenAPI spec. Jednorázová práce, pak se udržuje v Gitu.</span></li>
+        <li><span class="vi">5</span><span><strong>Krok 6 → mock server:</strong> Z OpenAPI spec se příkazem vygeneruje Prism mock — externa dostane prostředí pro vývoj bez závislosti na Agendě.</span></li>
+        <li><span class="vi">6</span><span><strong>Krok 7 → analýza připomínek:</strong> Připomínky od externí firmy nebo Agendy vložit do Claude — navrhne řešení, identifikuje konflikty s existujícím kontraktem.</span></li>
+        <li><span class="vi">7</span><span><strong>Krok 9 → generování testů:</strong> Z OpenAPI spec nebo z Figma flow Claude vygeneruje smoke testy a základní UI testy. Navazuje na stávající automatizaci nasazení — nepřidává novou složitost, jen pokrytí testy.</span></li>
       </ul>
     </div>
 
