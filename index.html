@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DEKCZ — Optimalizace workflow</title>
+<style>
+  :root {
+    --navy: #1A2E4A;
+    --navy-dk: #0F1E30;
+    --accent: #E8923A;
+    --accent-l: #F4B86B;
+    --teal: #1B7A8C;
+    --red: #C0392B;
+    --red-l: #E74C3C;
+    --green: #1E7A4B;
+    --white: #FFFFFF;
+    --off-white: #F4F6F8;
+    --gray: #8C9BAB;
+    --gray-l: #D5DCE4;
+    --gray-xl: #EEF1F5;
+    --text: #2C3E50;
+    --font: 'Segoe UI', system-ui, sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: var(--font);
+    background: var(--off-white);
+    color: var(--text);
+    font-size: 14px;
+    padding: 1.5rem 0;
+  }
+
+  .wrap { max-width: 900px; margin: 0 auto; padding: 0 1rem; font-size: 14px; }
+
+  /* Tabs */
+  .tabs { display: flex; gap: 4px; margin-bottom: 20px; border-bottom: 1px solid var(--gray-l); }
+  .tab {
+    padding: 8px 16px; font-size: 13px; cursor: pointer;
+    border-bottom: 2px solid transparent; color: var(--gray);
+    margin-bottom: -1px; background: none;
+    border-top: none; border-left: none; border-right: none;
+    font-family: var(--font); transition: color .15s, border-color .15s;
+  }
+  .tab:hover { color: var(--text); }
+  .tab.active { color: var(--text); border-bottom-color: var(--text); font-weight: 600; }
+  .panel { display: none; }
+  .panel.active { display: block; }
+
+  /* ── AS-IS Timeline ── */
+  .timeline { position: relative; padding-left: 28px; }
+  .timeline::before {
+    content: ''; position: absolute; left: 9px; top: 8px; bottom: 8px;
+    width: 1px; background: var(--gray-l);
+  }
+  .tl-item { position: relative; margin-bottom: 10px; }
+  .tl-dot {
+    position: absolute; left: -28px; top: 8px;
+    width: 10px; height: 10px; border-radius: 50%; border: 1px solid;
+  }
+  .dot-block { background: #F7C1C1; border-color: var(--red); }
+  .dot-slow  { background: #FAC775; border-color: #BA7517; }
+  .dot-ok    { background: #C0DD97; border-color: var(--green); }
+
+  .tl-card {
+    background: var(--white); border: 1px solid var(--gray-l);
+    border-radius: 8px; padding: 10px 14px;
+  }
+  .tl-card.blocker { border-left: 3px solid var(--red); }
+  .tl-card.slow    { border-left: 3px solid #BA7517; }
+  .tl-card.ok      { border-left: 3px solid var(--green); }
+
+  .tl-head { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
+  .tl-num  { font-size: 11px; font-weight: 600; color: var(--gray); min-width: 20px; }
+  .tl-title { font-weight: 600; font-size: 13px; color: var(--text); flex: 1; }
+
+  .badge {
+    display: inline-block; font-size: 10px; padding: 1px 8px;
+    border-radius: 20px; font-weight: 600;
+  }
+  .b-red    { background: #FCEBEB; color: var(--red); }
+  .b-amber  { background: #FAEEDA; color: #BA7517; }
+  .b-green  { background: #EAF3DE; color: var(--green); }
+  .b-info   { background: #E6F1FB; color: #185FA5; }
+
+  .tl-body { font-size: 12px; color: var(--gray); line-height: 1.5; }
+  .tl-fix  { font-size: 12px; color: var(--green); margin-top: 5px; line-height: 1.5; }
+  .tl-fix::before { content: '→ '; }
+
+  /* ── Optimized rec grid ── */
+  .divider-label {
+    font-size: 11px; font-weight: 600; color: var(--gray);
+    text-transform: uppercase; letter-spacing: .06em;
+    margin: 18px 0 8px;
+  }
+  .rec-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  @media (max-width: 600px) { .rec-grid { grid-template-columns: 1fr; } }
+
+  .rec-card {
+    background: var(--white); border: 1px solid var(--gray-l);
+    border-radius: 10px; padding: 14px 16px;
+  }
+  .rec-card.highlight { border-color: #378ADD; }
+  .rec-title { font-weight: 600; font-size: 13px; color: var(--text); margin: 6px 0 6px; }
+  .rec-body  { font-size: 12px; color: var(--gray); line-height: 1.55; }
+  .tag-row   { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 4px; }
+
+  .send-btn {
+    display: inline-flex; align-items: center; gap: 5px;
+    margin-top: 10px; padding: 5px 12px; font-size: 12px;
+    border: 1px solid var(--gray-l); border-radius: 6px;
+    background: transparent; color: var(--gray); cursor: pointer;
+    font-family: var(--font); transition: background .15s;
+  }
+  .send-btn:hover { background: var(--off-white); }
+
+  /* ── Vibe ── */
+  .vibe-section {
+    background: var(--white); border: 1px solid var(--gray-l);
+    border-radius: 10px; padding: 16px 18px; margin-bottom: 14px;
+  }
+  .vibe-title { font-weight: 600; font-size: 14px; color: var(--text); margin: 0 0 10px; }
+  .vibe-steps { list-style: none; padding: 0; margin: 0; }
+  .vibe-steps li {
+    font-size: 13px; color: var(--gray); padding: 6px 0;
+    border-bottom: 1px solid var(--gray-l); display: flex; gap: 10px;
+  }
+  .vibe-steps li:last-child { border-bottom: none; }
+  .vibe-steps li strong { color: var(--text); }
+  .vi { font-size: 15px; min-width: 22px; }
+
+  .warn-box {
+    margin-top: 14px; padding: 12px 16px;
+    border: 1px solid #FAC775; border-radius: 8px;
+    background: #FAEEDA;
+  }
+  .warn-box p:first-child { font-size: 13px; color: #BA7517; font-weight: 600; margin: 0; }
+  .warn-box p:last-child  { font-size: 12px; color: var(--gray); margin: 6px 0 0; line-height: 1.5; }
+
+  /* Impact rows */
+  .impact-row {
+    display: flex; align-items: center; gap: 10px;
+    padding: 8px 0; border-bottom: 1px solid var(--gray-l); font-size: 13px;
+  }
+  .impact-row:last-child { border-bottom: none; }
+  .impact-label { flex: 1; color: var(--text); }
+  .impact-bar-bg { width: 100px; height: 6px; background: var(--gray-xl); border-radius: 3px; overflow: hidden; }
+  .impact-bar    { height: 100%; border-radius: 3px; }
+  .bar-high { background: #BA7517; width: 90%; }
+  .bar-med  { background: #185FA5; width: 60%; }
+  .tag      { font-size: 11px; color: var(--gray); white-space: nowrap; }
+
+  .section { margin-bottom: 2rem; }
+  .section-title { font-size: 15px; font-weight: 600; color: var(--text); margin: 0 0 12px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="tabs">
+    <button class="tab active" onclick="show('as-is', this)">Současný stav</button>
+    <button class="tab" onclick="show('optimized', this)">Optimalizovaný tok</button>
+    <button class="tab" onclick="show('vibe', this)">Vibecoding plán</button>
+  </div>
+
+  <!-- ══ PANEL 1: AS-IS ══════════════════════════════════════════════════ -->
+  <div class="panel active" id="as-is">
+
+    <div class="section">
+      <p class="section-title">Identifikované problémy a jejich dopad</p>
+      <div class="impact-row"><span class="impact-label">Závislost na systému Agenda (blokující)</span><div class="impact-bar-bg"><div class="impact-bar bar-high"></div></div><span class="tag">Vysoký</span></div>
+      <div class="impact-row"><span class="impact-label">Chybějící CI/CD pipeline</span><div class="impact-bar-bg"><div class="impact-bar bar-high"></div></div><span class="tag">Vysoký</span></div>
+      <div class="impact-row"><span class="impact-label">Technický dluh / pomalý build</span><div class="impact-bar-bg"><div class="impact-bar bar-med"></div></div><span class="tag">Střední</span></div>
+      <div class="impact-row"><span class="impact-label">Dlouhé release cykly</span><div class="impact-bar-bg"><div class="impact-bar bar-med"></div></div><span class="tag">Střední</span></div>
+    </div>
+
+    <div class="section">
+      <p class="section-title">Analýza 10 kroků workflow</p>
+      <div class="timeline">
+
+        <div class="tl-item">
+          <div class="tl-dot dot-ok"></div>
+          <div class="tl-card ok">
+            <div class="tl-head"><span class="tl-num">1</span><span class="tl-title">Stanovení priorit</span><span class="badge b-green">OK</span></div>
+            <div class="tl-body">Rozhodovací proces funguje.</div>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-dot dot-slow"></div>
+          <div class="tl-card slow">
+            <div class="tl-head"><span class="tl-num">2</span><span class="tl-title">Návrh funkcionality — textový popis + diagramy</span><span class="badge b-amber">Pomalé</span></div>
+            <div class="tl-body">Popis se píše ručně, diagramy v separátním nástroji. Vznikají duplicity — totéž se pak přepisuje do analýzy pro Agendu i zadání pro externího vývojáře.</div>
+            <div class="tl-fix">Vibecoding: Claude generuje popis, diagramy i draft API kontrakt najednou z jednoho briefu.</div>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-dot dot-ok"></div>
+          <div class="tl-card ok">
+            <div class="tl-head"><span class="tl-num">3</span><span class="tl-title">Grafický návrh ve Figmě</span><span class="badge b-green">Ponechat</span></div>
+            <div class="tl-body">UX/UI ve Figmě je správný přístup. Lze zrychlit AI pluginy (Figma AI, Galileo) pro generování první verze.</div>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-dot dot-slow"></div>
+          <div class="tl-card slow">
+            <div class="tl-head"><span class="tl-num">4</span><span class="tl-title">Ověření funkčnosti + doladění zadání pro Agendu</span><span class="badge b-amber">Pomalé</span></div>
+            <div class="tl-body">Testujete na statickém Figma prototypu — bez dat, bez reálné interakce. Zpětná vazba přichází pozdě.</div>
+            <div class="tl-fix">Vibecoding: z Figma návrhu vygenerovat klikatelný prototyp s mock daty za hodiny, ne týdny.</div>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-dot dot-block"></div>
+          <div class="tl-card blocker">
+            <div class="tl-head"><span class="tl-num">5</span><span class="tl-title">Analýza na straně Agendy</span><span class="badge b-red">Blokátor</span></div>
+            <div class="tl-body">Čekání na interní tým Agenda je největší bottleneck. Analýza probíhá sekvenčně — vy čekáte, oni analyzují.</div>
+            <div class="tl-fix">Předpřipravit strukturovaný API kontrakt (OpenAPI spec) ještě před předáním — zkrátí čas analýzy.</div>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-dot dot-block"></div>
+          <div class="tl-card blocker">
+            <div class="tl-head"><span class="tl-num">6–8</span><span class="tl-title">Vývoj Agenda + vývoj externí firma — sekvenčně</span><span class="badge b-red">Kritické</span></div>
+            <div class="tl-body">Největší ztráta času: externa čeká, až Agenda nasedne na vývoj. Dva týmy v sérii místo paralelně. PDF dokument je jediný zdroj pravdy, ale aktualizuje se ručně.</div>
+            <div class="tl-fix">Paralelizace: externa vyvíjí proti mock API (generovanému z OpenAPI spec) souběžně s vývojem Agendy.</div>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-dot dot-slow"></div>
+          <div class="tl-card slow">
+            <div class="tl-head"><span class="tl-num">9–10</span><span class="tl-title">Testování + release</span><span class="badge b-amber">Pomalé</span></div>
+            <div class="tl-body">Manuální testování bez CI/CD — každý release je koordinovaná akce. Regrese se nachází pozdě.</div>
+            <div class="tl-fix">Základní CI pipeline + automatické smoke testy při každém mergi.</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ PANEL 2: OPTIMIZED ══════════════════════════════════════════════ -->
+  <div class="panel" id="optimized">
+
+    <div class="divider-label">Fáze 1 — Příprava (kroky 1–4)</div>
+    <div class="rec-grid">
+      <div class="rec-card highlight">
+        <div class="tag-row"><span class="badge b-info">Sloučit 2+4</span></div>
+        <div class="rec-title">Strukturované zadání jako živý dokument</div>
+        <div class="rec-body">Jeden dokument (Markdown / Notion) nahradí tři oddělené výstupy. Claude z krátkého briefu generuje popis funkce, API kontrakt draft, diagram flow a checklist pro UX. Figma designér pracuje s tímto podkladem.</div>
+        <button class="send-btn">Vytvořit šablonu ↗</button>
+      </div>
+      <div class="rec-card">
+        <div class="tag-row"><span class="badge b-info">Krok 4</span></div>
+        <div class="rec-title">Klikatelný prototyp z Figmy</div>
+        <div class="rec-body">Claude Code nebo Cursor přečte Figma URL a vygeneruje funkční HTML/React prototyp s mock daty z API dokumentace. Stakeholdeři testují reálnou interakci před tím, než se cokoliv pošle Agendě.</div>
+        <button class="send-btn">Jak na to ↗</button>
+      </div>
+    </div>
+
+    <div class="divider-label">Fáze 2 — Agenda blokátor (kroky 5–8)</div>
+    <div class="rec-grid">
+      <div class="rec-card highlight">
+        <div class="tag-row"><span class="badge b-red">Klíčové</span></div>
+        <div class="rec-title">OpenAPI spec jako kontrakt před vývojem</div>
+        <div class="rec-body">Místo Word dokumentu "Popis rozhraní" generovat OpenAPI/Swagger spec — strojově čitelný, verzovaný v Gitu. Agenda i externa z něho generují kód automaticky. Změna v kontraktu = PR, ne e-mail.</div>
+        <button class="send-btn">Vygenerovat spec ↗</button>
+      </div>
+      <div class="rec-card">
+        <div class="tag-row"><span class="badge b-red">Paralelizace</span></div>
+        <div class="rec-title">Mock server z OpenAPI spec — externa nečeká</div>
+        <div class="rec-body">Z OpenAPI spec se během minut vygeneruje mock server (Prism, WireMock, MSW). Externa vyvíjí mobilní aplikaci paralelně s tím, jak Agenda implementuje reálné endpointy.</div>
+        <button class="send-btn">Ukázat setup ↗</button>
+      </div>
+    </div>
+
+    <div class="divider-label">Fáze 3 — Release (kroky 9–10)</div>
+    <div class="rec-grid">
+      <div class="rec-card">
+        <div class="tag-row"><span class="badge b-info">CI/CD</span></div>
+        <div class="rec-title">GitHub Actions — build + smoke testy</div>
+        <div class="rec-body">Při každém PR automaticky: build, lint, unit testy, kontrakt testy (validace proti OpenAPI spec). Release do testovacího prostředí automaticky, produkce one-click.</div>
+        <button class="send-btn">Vytvořit workflow ↗</button>
+      </div>
+      <div class="rec-card">
+        <div class="tag-row"><span class="badge b-info">Kvalita</span></div>
+        <div class="rec-title">Contract testing — Pact.io</div>
+        <div class="rec-body">Mobilní aplikace "vlastní" očekávané chování Agenda API. Pokud Agenda změní endpoint bez konzultace, test selže v CI okamžitě — ne při manuálním testování za 2 týdny.</div>
+        <button class="send-btn">Zjistit více ↗</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ PANEL 3: VIBE ═══════════════════════════════════════════════════ -->
+  <div class="panel" id="vibe">
+
+    <div class="vibe-section">
+      <div class="vibe-title">Kde vibecoding nejvíce ušetří čas ve vašem workflow</div>
+      <ul class="vibe-steps">
+        <li><span class="vi">1</span><span><strong>Krok 2 → generování zadání:</strong> Z bullet-point briefu Claude vygeneruje strukturovaný popis funkce, user stories, edge cases a draft API kontraktu. Místo 1–2 dní analytické práce: 30–60 minut.</span></li>
+        <li><span class="vi">2</span><span><strong>Krok 4 → prototyp z Figmy:</strong> Claude Code nebo Cursor přečte Figma link, vygeneruje funkční React/HTML prototyp s mock daty z PDF popisu rozhraní. Stakeholdeři testují do druhého dne.</span></li>
+        <li><span class="vi">3</span><span><strong>Krok 5 → OpenAPI spec z dokumentace:</strong> Existující "Popis rozhraní v1.27" je perfektní vstup — Claude z něho vygeneruje celý OpenAPI spec. Jednorázová práce, pak se udržuje v Gitu.</span></li>
+        <li><span class="vi">4</span><span><strong>Krok 6 → mock server:</strong> Z OpenAPI spec se příkazem vygeneruje Prism mock — externa dostane prostředí pro vývoj bez závislosti na Agendě.</span></li>
+        <li><span class="vi">5</span><span><strong>Krok 7 → analýza připomínek:</strong> Připomínky od externí firmy nebo Agendy vložit do Claude — navrhne řešení, identifikuje konflikty s existujícím kontraktem.</span></li>
+        <li><span class="vi">6</span><span><strong>Krok 9 → generování testů:</strong> Z OpenAPI spec nebo z Figma flow Claude vygeneruje smoke testy a základní UI testy automaticky.</span></li>
+      </ul>
+    </div>
+
+    <div class="rec-grid">
+      <div class="rec-card highlight">
+        <div class="tag-row"><span class="badge b-info">Doporučený nástroj</span></div>
+        <div class="rec-title">Claude Code (terminál)</div>
+        <div class="rec-body">Přímo pro váš workflow: čte Figma URL, pracuje s PDF dokumentací, generuje kód, OpenAPI spec i testy. Ideální pro vývojáře v týmu jako copilot na celý den.</div>
+        <button class="send-btn">Začít s Claude Code ↗</button>
+      </div>
+      <div class="rec-card">
+        <div class="tag-row"><span class="badge b-info">Doporučený nástroj</span></div>
+        <div class="rec-title">Cursor IDE</div>
+        <div class="rec-body">Pro externího vývojáře: AI-first editor který chápe celý kontext projektu. Zrychlí implementaci podle OpenAPI spec, generuje boilerplate, navrhuje opravy.</div>
+        <button class="send-btn">Zjistit více ↗</button>
+      </div>
+    </div>
+
+    <div class="warn-box">
+      <p>Upozornění k vibecoding</p>
+      <p>Vibecoding funguje nejlépe s jasně definovaným kontraktem (OpenAPI spec) jako "ground truth". Bez něj AI generuje kód, který se obtížně integruje. Proto je OpenAPI spec jako první krok klíčový — vše ostatní z něho vychází.</p>
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+function show(id, btn) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+}
+</script>
+</body>
+</html>
