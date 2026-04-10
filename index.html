@@ -116,6 +116,20 @@
     border-radius: 3px; font-family: monospace; font-size: 11px;
   }
 
+  /* Accordion */
+  .tl-card, .rec-card { cursor: pointer; user-select: none; }
+  .tl-body, .tl-fix, .rec-body, .card-detail { display: none; }
+  .tl-card.open .tl-body,
+  .tl-card.open .tl-fix,
+  .rec-card.open .rec-body,
+  .rec-card.open .card-detail { display: block; }
+
+  .toggle-icon {
+    font-size: 11px; color: var(--gray-l); margin-left: auto;
+    transition: transform .2s; display: inline-block; padding-left: 6px;
+  }
+  .open .toggle-icon { transform: rotate(180deg); color: var(--gray); }
+
   /* ── Vibe ── */
   .vibe-section {
     background: var(--white); border: 1px solid var(--gray-l);
@@ -360,6 +374,15 @@ function show(id, btn) {
   document.getElementById(id).classList.add('active');
   btn.classList.add('active');
 }
+
+document.querySelectorAll('.tl-card, .rec-card').forEach(card => {
+  const icon = document.createElement('span');
+  icon.className = 'toggle-icon';
+  icon.textContent = '▾';
+  const header = card.querySelector('.tl-head') || card.querySelector('.rec-title');
+  if (header) header.appendChild(icon);
+  card.addEventListener('click', () => card.classList.toggle('open'));
+});
 </script>
 </body>
 </html>
