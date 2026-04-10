@@ -172,7 +172,7 @@
       <p class="section-title">Identifikované problémy a jejich dopad</p>
       <div class="impact-row"><span class="impact-label">Závislost na systému Agenda (blokující)</span><div class="impact-bar-bg"><div class="impact-bar bar-high"></div></div><span class="tag">Vysoký</span></div>
       <div class="impact-row"><span class="impact-label">Nedokumentovaný ERP systém Agenda — 20 let vývoje bez popisu</span><div class="impact-bar-bg"><div class="impact-bar bar-high"></div></div><span class="tag">Vysoký</span></div>
-      <div class="impact-row"><span class="impact-label">Technický dluh / pomalý build</span><div class="impact-bar-bg"><div class="impact-bar bar-med"></div></div><span class="tag">Střední</span></div>
+      <div class="impact-row"><span class="impact-label">Technický dluh na straně Agendy — kód bez dokumentace ztěžuje každý zásah</span><div class="impact-bar-bg"><div class="impact-bar bar-med"></div></div><span class="tag">Střední</span></div>
       <div class="impact-row"><span class="impact-label">Nasazení částečně automatizované — rezervy v pokrytí testy</span><div class="impact-bar-bg"><div class="impact-bar bar-med"></div></div><span class="tag">Střední</span></div>
     </div>
 
@@ -200,8 +200,8 @@
         <div class="tl-item">
           <div class="tl-dot dot-ok"></div>
           <div class="tl-card ok">
-            <div class="tl-head"><span class="tl-num">3</span><span class="tl-title">Grafický návrh ve Figmě</span><span class="badge b-green">Ponechat</span></div>
-            <div class="tl-body">UX/UI ve Figmě je správný přístup. Lze zrychlit AI pluginy (Figma AI, Galileo) pro generování první verze.</div>
+            <div class="tl-head"><span class="tl-num">3</span><span class="tl-title">Grafický návrh ve Figmě + klikatelný mockup</span><span class="badge b-green">Ponechat</span></div>
+            <div class="tl-body">UX/UI ve Figmě je správný přístup. U větších projektů vzniká i klikatelný mockup přímo ve Figmě — to je dobrá praxe. AI pluginy (Figma AI, Galileo) mohou zrychlit generování první verze návrhu i mockupu a ušetřit designérovi hodiny opakované práce.</div>
           </div>
         </div>
 
@@ -275,7 +275,7 @@
       <div class="rec-card">
         <div class="tag-row"><span class="badge b-red">Paralelizace</span></div>
         <div class="rec-title">Mock server z OpenAPI spec — externa nečeká</div>
-        <div class="rec-body">Z OpenAPI spec se během minut vygeneruje mock server (Prism, WireMock, MSW). Externa vyvíjí mobilní aplikaci paralelně s tím, jak Agenda implementuje reálné endpointy.</div>
+        <div class="rec-body">Z OpenAPI spec se během minut vygeneruje mock server (Prism, WireMock, MSW). Externa vyvíjí mobilní aplikaci paralelně s tím, jak Agenda implementuje reálné endpointy.<br><br><strong>Pozor:</strong> Mock server bez popisu API Agendy vzniknout nemůže — potřebuje OpenAPI spec. Ten lze ale vygenerovat z dostupné dokumentace rozhraní (PDF "Popis rozhraní"). Proto je vytvoření OpenAPI spec nutný první krok — vše ostatní z něho vychází.</div>
         <button class="send-btn">Ukázat setup ↗</button>
       </div>
     </div>
